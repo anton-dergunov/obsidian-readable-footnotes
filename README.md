@@ -2,7 +2,7 @@
 
 An Obsidian plugin that makes standard Markdown footnotes (`text[^1]` and `[^1]: Source`) easy to read and to follow, on desktop and mobile. The Markdown itself is unchanged, so any other editor still shows plain footnotes.
 
-- **Markers** in paragraphs, lists, tables and callouts become small clickable labels. Clicking one jumps to its reference and highlights it. On a computer, hovering shows the reference.
+- **Markers** in paragraphs, lists, tables and callouts become small clickable labels. Clicking one jumps to its reference and highlights it. With a mouse or trackpad, hovering shows the reference; on a touch screen a tap always jumps.
 - **The references list** uses the normal text size, with hanging numbers and a way back to every place a reference is used. A reference used once goes straight back; one used several times offers a menu listing each use with the words before it.
 - **Live Preview and reading mode look the same.** With the cursor on a marker or a definition, Live Preview shows the source for editing, as it does for other syntax.
 

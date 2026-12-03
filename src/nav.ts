@@ -216,15 +216,31 @@ export function registerHandlers(plugin: ReadableFootnotes, doc: Document) {
     { capture: true },
   );
 
+  const editorMarker = (evt: Event) => {
+    const el = (evt.target as HTMLElement | null)?.closest?.<HTMLElement>(".rf-link");
+    return el && el.closest(".markdown-source-view") ? el : null;
+  };
+
+  // Our preview replaces Obsidian's in the editor's tables, so there is only one.
+  // Taps also send mouseover; stopping it here keeps Obsidian's preview from opening on a tap too.
   plugin.registerDomEvent(
     doc,
     "mouseover",
     (evt) => {
-      if (!plugin.settings.hoverPreview) return;
-      const el = (evt.target as HTMLElement | null)?.closest?.<HTMLElement>(".rf-link");
-      if (!el || !el.closest(".markdown-source-view")) return;
-      // Our preview replaces Obsidian's in the editor's tables, so there is only one.
-      evt.stopPropagation();
+      if (editorMarker(evt)) evt.stopPropagation();
+    },
+    { capture: true },
+  );
+
+  // Preview only for a real mouse or trackpad. On a touch screen a tap must navigate: iOS treats a tap
+  // whose mouseover changes the page as a hover and drops the click, so the preview opened instead.
+  plugin.registerDomEvent(
+    doc,
+    "pointerover",
+    (evt) => {
+      if (evt.pointerType !== "mouse" || !plugin.settings.hoverPreview) return;
+      const el = editorMarker(evt);
+      if (!el) return;
       const where = locate(plugin, el);
       if (where.view && where.md) showHover(plugin, el, where.view, where.md);
     },
