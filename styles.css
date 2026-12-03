@@ -1,0 +1,229 @@
+/* Readable footnotes. One set of rules for Live Preview widgets, table cells and
+   reading mode. The style in use comes from classes on <body>:
+   rf-marker-{pill|sup|quiet|bracket} and rf-list-{arrows|number}.
+   Colours come from the theme's variables, so light, dark and other themes follow. */
+
+body.rf-on {
+  --rf-color: var(--link-color);
+  --rf-color-hover: var(--link-color-hover);
+  --rf-faint: var(--text-faint);
+  --rf-pill-bg: color-mix(in srgb, var(--link-color) 13%, transparent);
+  --rf-flash: color-mix(in srgb, var(--color-yellow) 30%, transparent);
+  --rf-num-w: 1.9em;
+  --rf-gap: 0.55em;
+}
+
+/* ---------- Markers ---------- */
+
+body.rf-on .rf-ref {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+  font-weight: 500;
+  font-style: normal;
+}
+body.rf-on .rf-ref .rf-link {
+  color: var(--rf-color);
+  text-decoration: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  padding: 0 0.08em;
+  -webkit-tap-highlight-color: transparent;
+}
+body.rf-on .rf-ref .rf-link:hover {
+  color: var(--rf-color-hover);
+  text-decoration: none;
+}
+body.rf-on .rf-sep {
+  color: var(--rf-faint);
+}
+body.rf-on .rf-missing .rf-link {
+  color: var(--text-error);
+  text-decoration: underline wavy;
+}
+
+/* Quiet superscript */
+body.rf-marker-quiet .rf-ref .rf-link {
+  color: var(--rf-faint);
+}
+body.rf-marker-quiet .rf-ref .rf-link:hover {
+  color: var(--rf-color);
+}
+
+/* Bracketed */
+body.rf-marker-bracket .rf-ref .rf-link::before {
+  content: "[";
+  color: var(--rf-faint);
+}
+body.rf-marker-bracket .rf-ref .rf-link::after {
+  content: "]";
+  color: var(--rf-faint);
+}
+body.rf-marker-bracket .rf-sep,
+body.rf-marker-pill .rf-sep {
+  display: none;
+}
+
+/* Pill */
+body.rf-marker-pill .rf-ref {
+  font-size: 0.68em;
+  line-height: 1;
+  vertical-align: 0.42em;
+}
+body.rf-marker-pill .rf-ref .rf-link {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  padding: 0.12em 0.42em;
+  margin: 0 0.06em;
+  border-radius: 99px;
+  background: var(--rf-pill-bg);
+  font-weight: 600;
+  line-height: 1.15;
+}
+body.rf-marker-pill .rf-ref .rf-link:hover {
+  background: var(--rf-color);
+  color: var(--background-primary);
+}
+body.rf-marker-pill .rf-missing .rf-link {
+  background: color-mix(in srgb, var(--text-error) 15%, transparent);
+  text-decoration: none;
+}
+body.is-mobile.rf-marker-pill .rf-ref .rf-link {
+  padding: 0.16em 0.5em;
+}
+
+/* ---------- Definitions: shared ---------- */
+
+body.rf-on .rf-num {
+  display: inline-block;
+  width: var(--rf-num-w);
+  margin-inline-end: var(--rf-gap);
+  text-align: end;
+  text-indent: 0;
+  font-variant-numeric: tabular-nums;
+}
+body.rf-on .rf-num-link {
+  color: var(--rf-faint);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+body.rf-on .rf-num-link:hover {
+  color: var(--rf-color);
+  text-decoration: none;
+}
+body.rf-list-number .rf-num-link::after {
+  content: ".";
+}
+body.rf-on .rf-unused .rf-num-link {
+  cursor: default;
+  opacity: 0.6;
+}
+body.rf-on .rf-unused .rf-num-link:hover {
+  color: var(--rf-faint);
+}
+
+body.rf-on .rf-backs {
+  white-space: nowrap;
+}
+body.rf-on .rf-back,
+body.rf-on .rf-footnotes a.footnote-backref.rf-back {
+  color: var(--rf-color);
+  text-decoration: none;
+  cursor: pointer;
+  margin-inline-start: 0.35em;
+  -webkit-tap-highlight-color: transparent;
+}
+body.rf-on .rf-back:hover {
+  color: var(--rf-color-hover);
+  text-decoration: none;
+}
+body.rf-on .rf-back sup {
+  font-size: 0.7em;
+  margin-inline-start: 0.05em;
+}
+body.rf-list-number .rf-backs,
+body.rf-list-number .rf-footnotes a.footnote-backref {
+  display: none;
+}
+
+/* ---------- Definitions in Live Preview ---------- */
+
+body.rf-on .cm-s-obsidian .cm-line.HyperMD-footnote.rf-def {
+  font-size: inherit;
+  padding-block: 0.15em;
+}
+body.rf-on .markdown-source-view.mod-cm6 .cm-line.rf-def:not(.rf-def-raw) {
+  padding-inline-start: calc(var(--rf-num-w) + var(--rf-gap)) !important;
+  text-indent: calc(-1 * (var(--rf-num-w) + var(--rf-gap)));
+}
+
+/* ---------- Definitions in reading mode ---------- */
+
+body.rf-on .rf-footnotes {
+  font-size: inherit;
+}
+body.rf-on .rf-footnotes > hr {
+  display: none;
+}
+body.rf-on .rf-footnotes > ol {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: 0.25em;
+}
+body.rf-on .rf-footnotes li.rf-def {
+  display: grid;
+  grid-template-columns: var(--rf-num-w) minmax(0, 1fr);
+  column-gap: var(--rf-gap);
+  margin: 0;
+  padding-block: 0.15em;
+}
+body.rf-on .rf-footnotes li.rf-def::marker {
+  content: none;
+}
+body.rf-on .rf-footnotes li.rf-def > :not(.rf-num) {
+  grid-column: 2;
+  margin: 0;
+}
+body.rf-on .rf-footnotes li.rf-def > .rf-num {
+  width: auto;
+  margin: 0;
+}
+
+/* ---------- Jump highlight (no animation, for e-ink screens) ---------- */
+
+body.rf-on .rf-flash,
+body.rf-on .cm-line.rf-flash-line {
+  background-color: var(--rf-flash);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--rf-flash);
+}
+
+/* ---------- Hover preview in the editor ---------- */
+
+.popover.hover-popover.rf-popover {
+  width: auto;
+  max-width: min(420px, 90vw);
+  min-height: 0;
+  max-height: none;
+}
+.rf-popover .rf-popover-body {
+  display: flex;
+  gap: 0.6em;
+  padding: var(--size-4-2) var(--size-4-3);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+.rf-popover .rf-popover-body p {
+  margin: 0;
+}
+.rf-popover .rf-popover-num {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.rf-popover .rf-popover-missing {
+  color: var(--text-error);
+}
