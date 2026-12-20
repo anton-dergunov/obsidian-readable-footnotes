@@ -41,7 +41,20 @@ npm run dev       # rebuild on change (then deploy and reload the plugin)
 
 Set `OBSIDIAN_VAULT=/path/to/vault` to deploy elsewhere. After a deploy, reload the plugin in Obsidian (toggle it in Community plugins, or `obsidian-cli plugin:reload id=readable-footnotes` with the command-line interface turned on).
 
-The vault's `.gitignore` lets this plugin's built files through, so the Android devices receive updates with the next Git pull. Reload Obsidian there after a pull that changes the plugin.
+## Install on a phone or tablet
+
+Install with BRAT, which installs plugins from GitHub releases and keeps them updated:
+
+1. Settings → Community plugins → turn off Restricted mode if it is on → Browse → search for **BRAT** ("Obsidian42 - BRAT") → Install → Enable.
+2. Settings → BRAT → **Add beta plugin** → enter `https://github.com/anton-dergunov/obsidian-readable-footnotes` → choose the latest version → **Add plugin**.
+3. Settings → Community plugins → make sure **Readable footnotes** is turned on.
+
+## Release
+
+```sh
+npm version patch          # or minor / major: updates package.json, manifest.json and versions.json, commits and tags
+git push --follow-tags     # the Release workflow tests, builds and publishes main.js, manifest.json and styles.css
+```
 
 ## Licence
 
