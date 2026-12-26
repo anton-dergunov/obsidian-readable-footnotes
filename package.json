@@ -1,6 +1,6 @@
 {
   "name": "obsidian-readable-footnotes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Obsidian plugin: clickable, well-set footnote markers and reference lists in Live Preview, tables and reading mode.",
   "type": "module",
