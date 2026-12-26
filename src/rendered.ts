@@ -4,7 +4,7 @@
 // text so they look like the Live Preview widgets.
 
 import { MarkdownPostProcessorContext, MarkdownView } from "obsidian";
-import { normId } from "./footnotes";
+import { normId, renderedList } from "./footnotes";
 import type ReadableFootnotes from "./main";
 import { backLetter, markerEl, sepEl } from "./markup";
 
@@ -68,12 +68,14 @@ export function processRendered(plugin: ReadableFootnotes, el: HTMLElement, ctx:
   el.querySelectorAll<HTMLElement>("section.footnotes").forEach((section) => {
     section.classList.add("rf-footnotes");
     const text = sourceText(plugin, ctx);
-    const order = text !== null ? plugin.indexForText(text).order : null;
-    section.querySelectorAll<HTMLElement>(":scope > ol > li").forEach((li) => {
+    const list = text !== null ? renderedList(plugin.indexForText(text)) : [];
+    const items = Array.from(section.querySelectorAll<HTMLElement>(":scope > ol > li"));
+    const listed = (li: HTMLElement) => Number(/^fn-(\d+)/.exec(li.dataset.footnoteId ?? "")?.[1] ?? "0");
+    items.forEach((li) => {
       if (li.classList.contains("rf-def")) return;
       li.classList.add("rf-def");
-      const n = Number(/^fn-(\d+)/.exec(li.dataset.footnoteId ?? "")?.[1] ?? "0");
-      const id = order?.[n - 1] ?? String(n);
+      const n = listed(li);
+      const id = list[n - 1]?.id ?? String(n);
       const backs = Array.from(li.querySelectorAll<HTMLElement>("a.footnote-backref"));
       const num = doc.createElement("span");
       num.className = "rf-num";
@@ -88,5 +90,12 @@ export function processRendered(plugin: ReadableFootnotes, el: HTMLElement, ctx:
         if (backs.length > 1) b.createEl("sup", { text: backLetter(k) });
       });
     });
+    // Obsidian lists footnotes by first use; put them in the order they are written, as in the editor.
+    // Its links find an item by id, so moving one is safe. The counts differ when the note also has
+    // inline footnotes (^[text]), which have no written place in the list: keep Obsidian's order then.
+    if (items.length === list.length) {
+      const pos = (li: HTMLElement) => list[listed(li) - 1]?.pos ?? 0;
+      items[0]?.parentElement?.append(...items.sort((a, b) => pos(a) - pos(b)));
+    }
   });
 }

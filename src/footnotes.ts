@@ -29,7 +29,7 @@ export interface FnIndex {
   defs: Map<string, FnDef>;
   /** References by id, in document order. */
   uses: Map<string, FnRef[]>;
-  /** Referenced ids in order of first use (Obsidian numbers reading-mode footnotes this way). */
+  /** Referenced ids in order of first use, including ids without a definition. */
   order: string[];
   /** Line starts, for line lookups. */
   lineStarts: number[];
@@ -164,6 +164,21 @@ export function indexFootnotes(text: string): FnIndex {
   });
 
   return { refs, defs, uses, order, lineStarts };
+}
+
+export interface ListedDef {
+  id: string;
+  /** Position among the note's definitions, as written. */
+  pos: number;
+}
+
+/**
+ * The items of the list Obsidian makes in reading mode, in its order: the definitions
+ * that are used, by first use. References without a definition are not counted.
+ */
+export function renderedList(index: FnIndex): ListedDef[] {
+  const written = [...index.defs.keys()];
+  return index.order.filter((id) => index.defs.has(id)).map((id) => ({ id, pos: written.indexOf(id) }));
 }
 
 /** Index of the line holding offset `pos`. */
